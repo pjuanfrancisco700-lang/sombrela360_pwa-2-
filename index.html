@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SOMBRELA 360</title>
+
+  <!-- PWA core -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#007AFF">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="icons/icon-32.png" sizes="32x32">
+
+  <style>
+    body{margin:0; font-family:-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial; background:#F2F2F7; color:#0A0A0A;}
+    header{position:sticky; top:0; backdrop-filter:saturate(180%) blur(10px); background:rgba(255,255,255,.85); padding:12px 16px; border-bottom:1px solid #E5E7EB; display:flex; align-items:center; gap:10px;}
+    .logo{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,#00C2FF,#007AFF); display:grid;place-items:center; color:#fff; font-weight:900; box-shadow:0 8px 24px rgba(0,0,0,.06);}
+    main{max-width:960px; margin:0 auto; padding:16px;}
+    .card{background:#fff; border:1px solid #E5E7EB; border-radius:16px; padding:16px; box-shadow:0 8px 24px rgba(0,0,0,.06);}
+    .muted{color:#6B7280; font-size:12px}
+    .btn{appearance:none; border:1px solid #E5E7EB; background:#fff; padding:10px 14px; border-radius:12px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.06);}
+    .primary{background:#007AFF; color:white; border-color:transparent;}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">S</div>
+    <div style="margin-left:auto"><button id="btnInstall" class="btn">Instalar</button></div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>SOMBRELA 360</h2>
+      <p class="muted">Control de ventas — estilo iOS</p>
+      <p>Esta versión está lista como <strong>PWA</strong>. Súbela a GitHub Pages y podrás instalarla en iOS/Android.</p>
+      <img src="icons/icon-180.png" alt="Icono" width="90" height="90">
+      <div style="margin-top:10px">
+        <button class="btn primary" onclick="alert('Aquí va tu app completa. Puedes reemplazar este index.html con tu versión del Canvas.')">Probar</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./service-worker.js'); }
+
+    // PWA Install prompt (Chrome/Android)
+    let deferredPrompt;
+    const btnInstall = document.getElementById('btnInstall');
+    window.addEventListener('beforeinstallprompt', (e) => { 
+      e.preventDefault(); deferredPrompt = e; btnInstall.style.display='inline-block';
+    });
+    btnInstall.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    });
+  </script>
+</body>
+</html>
